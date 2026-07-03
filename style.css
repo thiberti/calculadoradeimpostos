@@ -1,0 +1,829 @@
+/* =========================================================
+   Calculadora Fiscal — Design System
+   Verde-cédula + dourado de selo oficial + serifada editorial
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Cores */
+  --verde-fiscal: #0F3D2E;
+  --verde-fiscal-escuro: #0A2A20;
+  --verde-sage: #E8EFE9;
+  --papel: #FAF8F3;
+  --papel-alt: #F1ECE0;
+  --tinta: #1B241F;
+  --tinta-suave: #4A554D;
+  --dourado: #B8891E;
+  --dourado-claro: #E8C979;
+  --azul-selo: #2B4C6F;
+  --vermelho-alerta: #A3402E;
+  --borda: #D8D0BC;
+  --branco: #FFFFFF;
+
+  /* Tipografia */
+  --fonte-display: 'Fraunces', Georgia, serif;
+  --fonte-corpo: 'IBM Plex Sans', -apple-system, sans-serif;
+  --fonte-dados: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --raio: 6px;
+  --sombra: 0 2px 12px rgba(15, 61, 46, 0.08);
+  --sombra-forte: 0 8px 30px rgba(15, 61, 46, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  color: var(--tinta);
+  background: var(--papel);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--azul-selo); }
+a:hover { color: var(--verde-fiscal); }
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-display);
+  color: var(--verde-fiscal-escuro);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 600;
+}
+
+h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Foco visível para acessibilidade */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--dourado);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============== HEADER ============== */
+.site-header {
+  background: var(--verde-fiscal);
+  color: var(--papel);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--sombra);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--papel);
+  text-decoration: none;
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.logo:hover { color: var(--dourado-claro); }
+
+.logo-selo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--dourado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonte-dados);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dourado);
+  flex-shrink: 0;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  color: var(--papel);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover, .nav a[aria-current="page"] {
+  color: var(--dourado-claro);
+  border-bottom-color: var(--dourado);
+}
+
+/* ============== HERO ============== */
+.hero {
+  background: linear-gradient(180deg, var(--verde-fiscal) 0%, var(--verde-fiscal-escuro) 100%);
+  color: var(--papel);
+  padding: 56px 0 72px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fonte-dados);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dourado-claro);
+  background: rgba(184, 137, 30, 0.15);
+  border: 1px solid rgba(184, 137, 30, 0.4);
+  padding: 6px 12px;
+  border-radius: 100px;
+  margin-bottom: 18px;
+}
+
+.hero h1 { color: var(--papel); }
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: #D9E4DC;
+  max-width: 52ch;
+}
+
+/* ============== CALCULADORA ============== */
+.calc-card {
+  background: var(--branco);
+  border-radius: 12px;
+  box-shadow: var(--sombra-forte);
+  overflow: hidden;
+  color: var(--tinta);
+}
+
+.calc-header {
+  background: var(--verde-sage);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.calc-header h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--verde-fiscal-escuro);
+}
+
+.calc-header p { margin: 4px 0 0; color: var(--tinta-suave); font-size: 0.9rem; }
+
+.calc-body { padding: 24px; }
+
+.campo { margin-bottom: 18px; }
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: var(--verde-fiscal-escuro);
+}
+
+.campo .ajuda {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+  margin-top: 4px;
+}
+
+.campo select,
+.campo input[type="text"],
+.campo input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  font-family: var(--fonte-dados);
+  font-size: 1rem;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.campo select { font-family: var(--fonte-corpo); }
+
+.campo input:focus, .campo select:focus {
+  border-color: var(--verde-fiscal);
+}
+
+.linha-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 620px) {
+  .linha-2 { grid-template-columns: 1fr 1fr; }
+}
+
+.btn-calcular {
+  width: 100%;
+  background: var(--dourado);
+  color: var(--verde-fiscal-escuro);
+  border: none;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--raio);
+  cursor: pointer;
+  font-family: var(--fonte-corpo);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-calcular:hover { background: var(--dourado-claro); }
+.btn-calcular:active { transform: translateY(1px); }
+
+.aviso-excedente {
+  background: #FBEAE6;
+  border: 1px solid var(--vermelho-alerta);
+  color: #6B2618;
+  padding: 12px 14px;
+  border-radius: var(--raio);
+  font-size: 0.88rem;
+  margin-top: 14px;
+  display: none;
+}
+
+/* ---- Resultado ---- */
+.resultado {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--borda);
+  display: none;
+}
+
+.resultado.ativo { display: block; }
+
+.resultado-destaque {
+  background: var(--verde-sage);
+  border-radius: var(--raio);
+  padding: 18px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.resultado-destaque .rotulo {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--verde-fiscal);
+  font-weight: 600;
+}
+
+.resultado-destaque .valor {
+  font-family: var(--fonte-dados);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--verde-fiscal-escuro);
+  margin: 4px 0;
+}
+
+.resultado-grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.resultado-item {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 12px 14px;
+}
+
+.resultado-item .rotulo {
+  font-size: 0.75rem;
+  color: var(--tinta-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.resultado-item .valor {
+  font-family: var(--fonte-dados);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--verde-fiscal-escuro);
+}
+
+/* ---- Escada de faixas (elemento assinatura) ---- */
+.escada-wrap { margin-top: 22px; }
+
+.escada-titulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--verde-fiscal-escuro);
+  margin-bottom: 10px;
+}
+
+.escada {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 120px;
+}
+
+.degrau {
+  flex: 1;
+  background: var(--verde-sage);
+  border: 1px solid var(--borda);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  font-family: var(--fonte-dados);
+  font-size: 0.68rem;
+  color: var(--tinta-suave);
+  transition: background 0.2s ease;
+}
+
+.degrau.atual {
+  background: var(--dourado);
+  color: var(--verde-fiscal-escuro);
+  font-weight: 700;
+}
+
+.escada-legenda {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--tinta-suave);
+  margin-top: 6px;
+  font-family: var(--fonte-dados);
+}
+
+/* ============== SEÇÕES DE CONTEÚDO ============== */
+.secao { padding: 56px 0; }
+.secao-alt { background: var(--papel-alt); }
+
+.secao-cabecalho { max-width: 680px; margin: 0 auto 36px; text-align: center; }
+.secao-cabecalho p { color: var(--tinta-suave); font-size: 1.05rem; }
+
+.grade-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .grade-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 22px;
+}
+
+.card .num {
+  font-family: var(--fonte-dados);
+  color: var(--dourado);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.card h3 { margin: 8px 0 8px; font-size: 1.05rem; }
+.card p { color: var(--tinta-suave); font-size: 0.92rem; margin: 0; }
+
+/* Tabela de anexos */
+.tabela-wrap { overflow-x: auto; }
+
+table.tabela-simples {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: var(--branco);
+}
+
+table.tabela-simples th,
+table.tabela-simples td {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  text-align: left;
+  font-family: var(--fonte-dados);
+}
+
+table.tabela-simples th {
+  background: var(--verde-fiscal);
+  color: var(--papel);
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+table.tabela-simples tr:nth-child(even) { background: var(--papel-alt); }
+
+/* FAQ */
+.faq-item {
+  border-bottom: 1px solid var(--borda);
+  padding: 16px 0;
+}
+
+.faq-item h3 { font-size: 1rem; margin-bottom: 6px; color: var(--verde-fiscal-escuro); }
+.faq-item p { color: var(--tinta-suave); margin: 0; font-size: 0.94rem; }
+
+/* Slot de anúncio (placeholder — ver instruções no comentário do HTML) */
+.ad-slot {
+  background: var(--papel-alt);
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  padding: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--tinta-suave);
+  margin: 32px 0;
+}
+
+/* ---- Linhas de imposto (checkbox + alíquota) ---- */
+.imposto-linha {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.imposto-linha:last-child { border-bottom: none; }
+
+.imposto-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--verde-fiscal-escuro);
+  cursor: pointer;
+}
+
+.imposto-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--verde-fiscal);
+}
+
+.imposto-aliquota {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.imposto-aliquota input {
+  width: 100%;
+  padding: 9px 28px 9px 10px;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  font-family: var(--fonte-dados);
+  font-size: 0.95rem;
+  background: var(--papel);
+  color: var(--tinta);
+  text-align: right;
+}
+
+.imposto-aliquota .simbolo-pct {
+  position: absolute;
+  right: 10px;
+  font-family: var(--fonte-dados);
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.imposto-ajuda {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+}
+
+.regime-selecao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 14px;
+  background: var(--verde-sage);
+  border-radius: var(--raio);
+}
+
+@media (min-width: 560px) {
+  .regime-selecao { grid-template-columns: 1fr 1fr; }
+}
+
+.regime-selecao .campo { margin-bottom: 0; }
+
+/* Tabela de resultado da calculadora combinada */
+table.tabela-resultado {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+table.tabela-resultado th, table.tabela-resultado td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  font-family: var(--fonte-dados);
+  font-size: 0.92rem;
+}
+
+table.tabela-resultado th {
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  color: var(--verde-fiscal-escuro);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+table.tabela-resultado td:last-child, table.tabela-resultado th:last-child { text-align: right; }
+
+/* ---- Bloco de dados gerais da operação ---- */
+.bloco-operacao {
+  background: var(--verde-sage);
+  border-radius: var(--raio);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.bloco-operacao .campo:last-child { margin-bottom: 0; }
+
+.linha-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .linha-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+.campo-com-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+
+.campo-com-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--verde-fiscal);
+  flex-shrink: 0;
+}
+
+/* ---- Card de imposto individual ---- */
+.imposto-card {
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.imposto-card-topo {
+  background: var(--papel-alt);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.imposto-card-topo label.imposto-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fonte-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--verde-fiscal-escuro);
+  cursor: pointer;
+}
+
+.imposto-card-topo input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--verde-fiscal);
+}
+
+.imposto-card-corpo { padding: 16px; }
+
+.imposto-card-corpo.escondido { display: none; }
+.escondido { display: none !important; }
+
+.campo-aliquota-linha {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.base-check-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: var(--papel-alt);
+  border-radius: var(--raio);
+}
+
+@media (min-width: 560px) {
+  .base-check-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.base-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.base-check-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--verde-fiscal);
+  flex-shrink: 0;
+}
+
+.base-check-item .txt strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--verde-fiscal-escuro);
+}
+
+.base-check-item .txt span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--tinta-suave);
+  margin-top: 1px;
+}
+
+.nota-legal {
+  font-size: 0.74rem;
+  color: var(--azul-selo);
+  background: #EAF0F5;
+  border-left: 3px solid var(--azul-selo);
+  padding: 8px 10px;
+  border-radius: 3px;
+  margin: 8px 0 0;
+}
+
+/* ---- Opções avançadas (details/summary) ---- */
+.avancado {
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.avancado summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--azul-selo);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avancado summary::-webkit-details-marker { display: none; }
+.avancado summary::before { content: "▸"; font-size: 0.75rem; }
+.avancado[open] summary::before { content: "▾"; }
+
+.avancado-corpo {
+  padding: 4px 14px 14px;
+}
+
+/* Linha de resultado com destaque de sub-item (DIFAL / ICMS-ST) */
+tr.linha-sub td:first-child {
+  padding-left: 26px;
+  color: var(--tinta-suave);
+  font-style: italic;
+}
+
+/* Bloco de fundamentação legal no rodapé da calculadora */
+.base-legal-box {
+  background: var(--papel-alt);
+  border-radius: var(--raio);
+  padding: 16px 18px;
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+.base-legal-box h4 {
+  font-family: var(--fonte-corpo);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--verde-fiscal-escuro);
+  margin: 0 0 8px;
+}
+
+.base-legal-box ul { margin: 0; padding-left: 1.1em; }
+.base-legal-box li { margin-bottom: 4px; }
+
+/* ============== FOOTER ============== */
+.site-footer {
+  background: var(--verde-fiscal-escuro);
+  color: #B9C7BE;
+  padding: 40px 0 28px;
+  font-size: 0.88rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 620px) {
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+.site-footer h4 {
+  color: var(--dourado-claro);
+  font-family: var(--fonte-corpo);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.site-footer a { color: #B9C7BE; text-decoration: none; }
+.site-footer a:hover { color: var(--dourado-claro); }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: 6px; }
+
+.footer-base {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 18px;
+  font-size: 0.78rem;
+  color: #8FA096;
+}
+
+/* ============== PÁGINAS INTERNAS (Sobre / Privacidade) ============== */
+.pagina-interna { padding: 48px 0 64px; }
+.pagina-interna .container { max-width: 760px; }
+.pagina-interna h2 { margin-top: 1.6em; }
+.pagina-interna ul, .pagina-interna ol { color: var(--tinta); padding-left: 1.3em; }
+.pagina-interna li { margin-bottom: 6px; }
+
+.selo-topo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--dourado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonte-dados);
+  color: var(--dourado);
+  font-weight: 700;
+  margin-bottom: 20px;
+}

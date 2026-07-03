@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Impostos 2026 — ICMS, IPI, PIS, COFINS, IBS e CBS com Base Legal</title>
+<meta name="description" content="Calculadora completa de ICMS, IPI, PIS, COFINS, IBS e CBS com composição de base (frete, seguro, desconto), tipo de operação, DIFAL e Substituição Tributária — fundamentada na Lei Kandir, RIPI e LC 214/2025.">
+<link rel="canonical" href="https://www.calculadorafiscal.com.br/">
+<link rel="stylesheet" href="style.css">
+
+<meta property="og:title" content="Calculadora de Impostos 2026 — ICMS, IPI, PIS, COFINS, IBS e CBS">
+<meta property="og:description" content="Calculadora completa com composição de base, tipo de operação, DIFAL e Substituição Tributária.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-selo">R$</span>
+      Calculadora Fiscal
+    </a>
+    <nav>
+      <ul class="nav">
+        <li><a href="index.html" aria-current="page">Calculadora</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="privacidade.html">Privacidade</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">Atualizado para 2026 · Com base legal</span>
+      <h1>Calculadora de Impostos sobre Vendas</h1>
+      <p class="hero-sub">ICMS, IPI, PIS, COFINS, IBS e CBS com composição de base (frete, seguro, desconto), tipo de operação, DIFAL e Substituição Tributária — cada opção com fundamentação legal.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-header">
+        <h2>Monte sua operação e calcule</h2>
+        <p>O cálculo acontece no seu navegador — nenhum dado é enviado a servidores.</p>
+      </div>
+      <div class="calc-body">
+        <form id="form-calculadora">
+
+          <!-- ===== DADOS GERAIS DA OPERAÇÃO ===== -->
+          <div class="bloco-operacao">
+            <div class="campo">
+              <label for="tipo-operacao">Tipo de operação</label>
+              <select id="tipo-operacao">
+                <option value="venda-revenda">Venda para revenda/industrialização (entre contribuintes)</option>
+                <option value="venda-consumidor">Venda para consumidor final (não contribuinte / uso e consumo)</option>
+                <option value="devolucao">Devolução de mercadoria</option>
+                <option value="transferencia">Transferência entre estabelecimentos (mesmo titular)</option>
+                <option value="compra">Compra / Aquisição (nota de entrada)</option>
+              </select>
+              <p class="ajuda">Define, por exemplo, se o IPI deve compor a base do ICMS (art. 13, §2º, LC 87/96).</p>
+            </div>
+
+            <div class="linha-3">
+              <div class="campo">
+                <label for="valor-mercadoria">Valor da mercadoria/serviço (R$)</label>
+                <input type="text" id="valor-mercadoria" inputmode="decimal" placeholder="Ex: 10000,00" required>
+              </div>
+              <div class="campo">
+                <label for="valor-frete">Frete (R$)</label>
+                <input type="text" id="valor-frete" inputmode="decimal" placeholder="Ex: 300,00">
+                <p class="ajuda">Só compõe a base quando o frete é CIF (por conta do vendedor). Se for FOB, deixe em 0.</p>
+              </div>
+            </div>
+
+            <div class="linha-3">
+              <div class="campo">
+                <label for="valor-seguro">Seguro (R$)</label>
+                <input type="text" id="valor-seguro" inputmode="decimal" placeholder="Ex: 0,00">
+              </div>
+              <div class="campo">
+                <label for="valor-despesas">Outras despesas acessórias (R$)</label>
+                <input type="text" id="valor-despesas" inputmode="decimal" placeholder="Ex: 0,00">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="valor-desconto">Desconto incondicional (R$)</label>
+              <input type="text" id="valor-desconto" inputmode="decimal" placeholder="Ex: 0,00">
+              <p class="ajuda">Reduz a base de cálculo por lei. Descontos condicionais (dependentes de evento futuro) NÃO entram aqui.</p>
+            </div>
+          </div>
+
+          <!-- ===== ICMS ===== -->
+          <div class="imposto-card">
+            <div class="imposto-card-topo">
+              <label class="imposto-check">
+                <input type="checkbox" id="chk-icms" checked>
+                ICMS
+              </label>
+              <div class="campo-aliquota-linha" style="margin:0; grid-template-columns: 100px;">
+                <input type="text" id="aliq-icms" inputmode="decimal" placeholder="Ex: 18" value="18">
+              </div>
+            </div>
+            <div class="imposto-card-corpo" id="corpo-icms">
+              <div class="base-check-grid">
+                <label class="base-check-item">
+                  <input type="checkbox" id="icms-soma-frete" checked>
+                  <span class="txt"><strong>Somar frete à base</strong><span>Art. 13, §1º, II, "b", LC 87/96 (frete CIF)</span></span>
+                </label>
+                <label class="base-check-item">
+                  <input type="checkbox" id="icms-soma-seguro" checked>
+                  <span class="txt"><strong>Somar seguro à base</strong><span>Art. 13, §1º, II, "a", LC 87/96</span></span>
+                </label>
+                <label class="base-check-item">
+                  <input type="checkbox" id="icms-soma-despesas" checked>
+                  <span class="txt"><strong>Somar outras despesas à base</strong><span>Despesas cobradas do adquirente</span></span>
+                </label>
+                <label class="base-check-item">
+                  <input type="checkbox" id="icms-soma-ipi">
+                  <span class="txt"><strong>Somar IPI à base</strong><span id="nota-icms-ipi">Depende do tipo de operação</span></span>
+                </label>
+              </div>
+
+              <details class="avancado">
+                <summary>Operação interestadual para não contribuinte (DIFAL — EC 87/2015)</summary>
+                <div class="avancado-corpo">
+                  <div class="campo-com-check" style="margin-top:10px;">
+                    <input type="checkbox" id="chk-difal">
+                    <label for="chk-difal" style="margin:0;">Calcular DIFAL desta operação</label>
+                  </div>
+                  <p class="ajuda">Nesse cenário, a alíquota do ICMS acima é tratada como a <strong>interestadual de origem</strong>. Informe abaixo a alíquota interna do estado de destino.</p>
+                  <div class="campo" style="margin-top:10px;">
+                    <label for="difal-aliq-destino">Alíquota interna do estado de destino (%)</label>
+                    <input type="text" id="difal-aliq-destino" inputmode="decimal" placeholder="Ex: 19">
+                  </div>
+                </div>
+              </details>
+
+              <details class="avancado">
+                <summary>Substituição Tributária (ICMS-ST — Convênio ICMS 142/2018)</summary>
+                <div class="avancado-corpo">
+                  <div class="campo-com-check" style="margin-top:10px;">
+                    <input type="checkbox" id="chk-st">
+                    <label for="chk-st" style="margin:0;">Calcular ICMS-ST desta operação</label>
+                  </div>
+                  <div class="linha-2" style="margin-top:10px;">
+                    <div class="campo">
+                      <label for="st-mva">MVA / IVA-ST (%)</label>
+                      <input type="text" id="st-mva" inputmode="decimal" placeholder="Ex: 40">
+                    </div>
+                    <div class="campo">
+                      <label for="st-aliq-destino">Alíquota interna do destino (%)</label>
+                      <input type="text" id="st-aliq-destino" inputmode="decimal" placeholder="Ex: 18">
+                    </div>
+                  </div>
+                  <p class="ajuda">Base ST = (Base ICMS + IPI, se houver) × (1 + MVA). ICMS-ST = Base ST × alíquota do destino − ICMS próprio.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- ===== IPI ===== -->
+          <div class="imposto-card">
+            <div class="imposto-card-topo">
+              <label class="imposto-check">
+                <input type="checkbox" id="chk-ipi" checked>
+                IPI
+              </label>
+              <div class="campo-aliquota-linha" style="margin:0; grid-template-columns: 100px;">
+                <input type="text" id="aliq-ipi" inputmode="decimal" placeholder="Ex: 5" value="5">
+              </div>
+            </div>
+            <div class="imposto-card-corpo" id="corpo-ipi">
+              <p class="ajuda" style="margin-bottom:10px;">Alíquota conforme o NCM do produto (Tabela TIPI). Aplicável a operações de estabelecimentos industriais ou equiparados.</p>
+              <div class="base-check-grid">
+                <label class="base-check-item">
+                  <input type="checkbox" id="ipi-soma-frete" checked>
+                  <span class="txt"><strong>Somar frete à base</strong><span>Art. 190, RIPI (Decreto 7.212/2010)</span></span>
+                </label>
+                <label class="base-check-item">
+                  <input type="checkbox" id="ipi-soma-seguro" checked>
+                  <span class="txt"><strong>Somar seguro à base</strong><span>Quando cobrado do destinatário</span></span>
+                </label>
+                <label class="base-check-item">
+                  <input type="checkbox" id="ipi-soma-despesas" checked>
+                  <span class="txt"><strong>Somar outras despesas à base</strong><span>Despesas acessórias cobradas na nota</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PIS/COFINS ===== -->
+          <div class="imposto-card">
+            <div class="imposto-card-topo">
+              <label class="imposto-check">
+                <input type="checkbox" id="chk-piscofins" checked>
+                PIS / COFINS
+              </label>
+            </div>
+            <div class="imposto-card-corpo" id="corpo-piscofins">
+              <div class="linha-2" style="margin-bottom:14px;">
+                <div class="campo" style="margin:0;">
+                  <label for="regime-pis-cofins">Regime</label>
+                  <select id="regime-pis-cofins">
+                    <option value="cumulativo">Cumulativo (3,65%) — Lucro Presumido</option>
+                    <option value="nao-cumulativo">Não-cumulativo (9,25%) — Lucro Real</option>
+                  </select>
+                </div>
+                <div class="linha-2" style="margin:0; gap:8px;">
+                  <div class="campo" style="margin:0;">
+                    <label for="aliq-pis">PIS (%)</label>
+                    <input type="text" id="aliq-pis" inputmode="decimal" value="0,65">
+                  </div>
+                  <div class="campo" style="margin:0;">
+                    <label for="aliq-cofins">COFINS (%)</label>
+                    <input type="text" id="aliq-cofins" inputmode="decimal" value="3,00">
+                  </div>
+                </div>
+              </div>
+
+              <label class="base-check-item" style="background: var(--papel-alt); padding:10px 12px; border-radius: var(--raio);">
+                <input type="checkbox" id="chk-excluir-icms-piscofins" checked>
+                <span class="txt"><strong>Excluir o ICMS da base de PIS/COFINS</strong><span>"Tese do Século" — RE 574.706/STF (Tema 69), decisão definitiva do STF</span></span>
+              </label>
+
+              <div class="campo escondido" id="bloco-icms-manual" style="margin-top:12px;">
+                <label for="icms-manual-excluir">Valor do ICMS a excluir (R$)</label>
+                <input type="text" id="icms-manual-excluir" inputmode="decimal" placeholder="Ex: 1800,00">
+                <p class="ajuda">Preencha manualmente porque o ICMS não está sendo calculado nesta simulação.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== CBS / IBS ===== -->
+          <div class="imposto-card">
+            <div class="imposto-card-topo">
+              <label class="imposto-check">
+                <input type="checkbox" id="chk-cbsibs" checked>
+                CBS / IBS
+              </label>
+            </div>
+            <div class="imposto-card-corpo" id="corpo-cbsibs">
+              <div class="campo" style="margin-bottom:14px;">
+                <label for="fase-reforma">Fase da Reforma Tributária</label>
+                <select id="fase-reforma">
+                  <option value="teste">Alíquota-teste 2026 (CBS 0,9% + IBS 0,1%) — LC 214/2025</option>
+                  <option value="referencia">Referência a partir de 2027 (estimativa)</option>
+                </select>
+              </div>
+              <div class="linha-2" style="margin-bottom:14px;">
+                <div class="campo" style="margin:0;">
+                  <label for="aliq-cbs">CBS (%)</label>
+                  <input type="text" id="aliq-cbs" inputmode="decimal" value="0,90">
+                </div>
+                <div class="campo" style="margin:0;">
+                  <label for="aliq-ibs">IBS (%)</label>
+                  <input type="text" id="aliq-ibs" inputmode="decimal" value="0,10">
+                </div>
+              </div>
+              <div class="base-check-grid">
+                <label class="base-check-item">
+                  <input type="checkbox" id="cbsibs-soma-frete" checked>
+                  <span class="txt"><strong>Somar frete à base</strong><span>Base ampla do IVA Dual — LC 214/2025</span></span>
+                </label>
+                <label class="base-check-item">
+                  <input type="checkbox" id="cbsibs-soma-seguro" checked>
+                  <span class="txt"><strong>Somar seguro à base</strong><span>Base ampla do IVA Dual</span></span>
+                </label>
+                <label class="base-check-item">
+                  <input type="checkbox" id="cbsibs-soma-despesas" checked>
+                  <span class="txt"><strong>Somar outras despesas à base</strong><span>Base ampla do IVA Dual</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-calcular">Calcular impostos</button>
+        </form>
+
+        <div class="resultado" id="resultado">
+          <div class="resultado-destaque">
+            <div class="rotulo">Total estimado de tributos</div>
+            <div class="valor" id="res-total-tributos">R$ 0,00</div>
+          </div>
+
+          <div class="tabela-wrap">
+            <table class="tabela-resultado">
+              <thead>
+                <tr><th>Imposto</th><th>Alíquota</th><th>Valor</th></tr>
+              </thead>
+              <tbody id="tabela-resultado-corpo"></tbody>
+            </table>
+          </div>
+
+          <div class="resultado-grade" style="margin-top:14px;">
+            <div class="resultado-item" style="grid-column: 1 / -1;">
+              <div class="rotulo">Valor da operação + tributos estimados</div>
+              <div class="valor" id="res-valor-final">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="base-legal-box">
+          <h4>Base legal utilizada nesta calculadora</h4>
+          <ul>
+            <li><strong>ICMS:</strong> Lei Complementar 87/1996 (Lei Kandir), art. 13, §§1º e 2º — composição da base, frete, seguro e exclusão do IPI entre contribuintes.</li>
+            <li><strong>IPI:</strong> Decreto 7.212/2010 (RIPI), art. 190 — composição da base de cálculo.</li>
+            <li><strong>PIS/COFINS:</strong> Leis 10.637/2002 e 10.833/2003 (alíquotas por regime); RE 574.706/STF, Tema 69 (exclusão do ICMS da base).</li>
+            <li><strong>DIFAL:</strong> Emenda Constitucional 87/2015.</li>
+            <li><strong>ICMS-ST:</strong> Convênio ICMS 142/2018.</li>
+            <li><strong>IBS/CBS:</strong> Lei Complementar 214/2025 (Reforma Tributária) — alíquotas-teste de 2026.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="ad-slot" aria-hidden="true">Espaço reservado para anúncio (AdSense)</div>
+</div>
+
+<section class="secao secao-alt">
+  <div class="container">
+    <div class="secao-cabecalho">
+      <h2>Perguntas frequentes</h2>
+    </div>
+
+    <div class="faq-item">
+      <h3>Por que o IPI às vezes entra na base do ICMS e às vezes não?</h3>
+      <p>Pela regra do art. 13, §2º da Lei Kandir, o IPI só fica de fora da base do ICMS quando a venda é feita entre dois contribuintes E o produto se destina à revenda ou industrialização. Se o comprador for consumidor final, ou for usar o produto para consumo próprio/ativo fixo, o IPI compõe a base do ICMS normalmente.</p>
+    </div>
+    <div class="faq-item">
+      <h3>O que muda entre frete CIF e FOB?</h3>
+      <p>No frete CIF, o transporte é por conta do vendedor e cobrado dentro da nota — por isso compõe a base de cálculo do ICMS e do IPI. No frete FOB, o comprador contrata e paga o transporte separadamente, então esse valor não integra a base dessas notas.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Preciso preencher DIFAL e ICMS-ST sempre?</h3>
+      <p>Não. São blocos avançados e opcionais. DIFAL só se aplica a vendas interestaduais para consumidor final não contribuinte. ICMS-ST só se aplica a produtos sujeitos ao regime de substituição tributária no seu estado — confira o Convênio ICMS 142/2018 e os protocolos do seu estado.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Calculadora Fiscal</h4>
+        <p>Ferramentas gratuitas para simplificar o dia a dia fiscal e tributário de pequenas empresas brasileiras.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Calculadora</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      © 2026 Calculadora Fiscal. Ferramenta de estimativa simplificada; não substitui apuração por sistema fiscal (ERP/NF-e) ou orientação contábil profissional.
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
